@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">狼尊的手套</string>
+    <string name="game_edition">崩坏：星穹铁道 · 国服</string>
+    <string name="game_status">游戏状态</string>
+    <string name="game_missing">未检测到国服客户端</string>
+    <string name="game_supported">客户端 %1$s · 版本匹配</string>
+    <string name="game_unsupported">客户端 %1$s · 当前适配 %2$s</string>
+    <string name="game_version_unknown">版本未知</string>
+    <string name="open_game">启动星穹铁道</string>
+    <string name="open_failed">无法从这里启动游戏，请使用游戏的桌面图标。</string>
+    <string name="setup">LSPosed 启用说明</string>
+    <string name="setup_hint">首次安装后，请在 LSPosed 中启用模块并勾选星穹铁道。</string>
+    <string name="setup_steps">1. 打开 LSPosed 管理器，进入「模块」。\n\n2. 启用「狼尊的手套」，作用域勾选「崩坏：星穹铁道」。\n\n3. 如果之前启用了旧星铁实验版，请停用旧模块。\n\n4. 完全退出星穹铁道，再重新启动游戏。</string>
+    <string name="done">关闭</string>
+    <string name="controls">PC界面与键鼠操作</string>
+    <string name="module_switch">启用模块</string>
+    <string name="module_enabled">下次启动游戏时启用 PC 界面与键鼠操作。</string>
+    <string name="module_disabled">下次启动游戏时使用原有界面与输入。</string>
+    <string name="module_restart">切换后，请完全退出并重新启动游戏。</string>
+    <string name="module_settings_unavailable">请在 LSPosed 中启用本模块，然后完全退出并重新打开本应用。</string>
+    <string name="module_save_failed">保存失败，请重试。</string>
+    <string name="pc_title">开启PC界面</string>
+    <string name="pc_help">启用模块后，星穹铁道启动时自动进入 PC（手柄）界面，无需在游戏内手动切换。</string>
+    <string name="world_title">大世界</string>
+    <string name="world_help">自动捕获光标，鼠标转视角，左键普攻，右键冲刺。</string>
+    <string name="cursor_title">临时释放光标</string>
+    <string name="cursor_help">按住左 Alt 可点击 HUD，松开后恢复捕获。</string>
+    <string name="dialogue_title">对话与菜单</string>
+    <string name="dialogue_help">自动释放光标。对话中单击推进或选择，按住左键拖动可转视角。</string>
+    <string name="version_label">模块 %1$s · 适配国服 %2$s</string>
+</resources>

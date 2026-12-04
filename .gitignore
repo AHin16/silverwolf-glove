@@ -1,7 +1,19 @@
+# Android build output and local dependencies
 /build/
 /dist/
-/signing/
 /app/libs/*.jar
+local.properties
+
+# APKs and signatures generated locally
+*.apk
+*.idsig
+!/release/star-rail/*.apk
+
+# Local signing keys
+/signing/
+*.keystore
+*.jks
+
+# Python bytecode
 __pycache__/
 *.pyc
-local.properties
