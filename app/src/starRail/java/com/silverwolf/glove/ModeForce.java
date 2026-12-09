@@ -15,6 +15,9 @@ import de.robv.android.xposed.XposedHelpers;
  */
 final class ModeForce {
     static final int DIALOGUE = -300;
+    static final int CURRENCY_WARS_SETTLEMENT = -310;
+    static final int MUSIC_ALBUM = -320;
+    static final int MAZE_MINI_GAME = -330;
 
     private static final String TAG = "silverwolf-glove";
     private static final String LIBRARY_NAME = "silverwolf_glove";

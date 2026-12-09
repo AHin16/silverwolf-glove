@@ -276,7 +276,9 @@ public final class StarRailEntry implements IXposedHookLoadPackage {
                 return true;
             }
             if (state == 0 && !altHeld &&
-                    (requested || actual || uiIntent || lastState > 0 || lastState == ModeForce.DIALOGUE)) {
+                    (requested || actual || uiIntent || lastState > 0 || lastState == ModeForce.DIALOGUE ||
+                            lastState == ModeForce.CURRENCY_WARS_SETTLEMENT || lastState == ModeForce.MUSIC_ALBUM ||
+                            lastState == ModeForce.MAZE_MINI_GAME)) {
                 if (ignoredAbsoluteMouse++ < 3) {
                     Log.i(TAG, "Ignored absolute mouse during world capture, action=" + event.getActionMasked()
                             + ", position=" + event.getX() + ", " + event.getY() + ", active=" + actual);
@@ -577,6 +579,9 @@ public final class StarRailEntry implements IXposedHookLoadPackage {
                 release(uiIntent ? "ui"
                         : state == -200 ? "login screen"
                         : state == ModeForce.DIALOGUE ? "dialogue"
+                        : state == ModeForce.CURRENCY_WARS_SETTLEMENT ? "Currency Wars settlement"
+                        : state == ModeForce.MUSIC_ALBUM ? "phonograph"
+                        : state == ModeForce.MAZE_MINI_GAME ? "maze minigame"
                         : state <= -400 ? "non-adventure phase"
                         : state < 0 ? "world state unavailable" : "ui page " + state);
                 return;
@@ -607,6 +612,9 @@ public final class StarRailEntry implements IXposedHookLoadPackage {
             if (state == 0) return "world";
             if (state == -200) return "login screen";
             if (state == ModeForce.DIALOGUE) return "dialogue";
+            if (state == ModeForce.CURRENCY_WARS_SETTLEMENT) return "Currency Wars settlement";
+            if (state == ModeForce.MUSIC_ALBUM) return "phonograph";
+            if (state == ModeForce.MAZE_MINI_GAME) return "maze minigame";
             if (state <= -400) return "non-adventure phase";
             if (state < 0) return "unavailable (" + state + ")";
             return "page " + state;

@@ -132,6 +132,9 @@ Java_com_silverwolf_glove_ModeForce_nativeStart(JNIEnv*, jclass) {
 
 namespace {
 constexpr int dialogueState = -300;
+constexpr int currencyWarsSettlementState = -310;
+constexpr int musicAlbumState = -320;
+constexpr int mazeMiniGameState = -330;
 
 bool readMemory(uintptr_t address, void* destination, size_t size) {
     iovec local{destination, size};
@@ -199,7 +202,13 @@ Java_com_silverwolf_glove_ModeForce_nativeWorldState(JNIEnv*, jclass) {
     int32_t page = 0;
     if (!readMemory(ui + 0x118, &page, sizeof(page))) return -5;
     if (page < 0 || page > 64) return -6;
-    if (controllerName(ui) == "TalkDialog") return dialogueState;
+    const std::string controller = controllerName(ui);
+    if (controller == "TalkDialog") return dialogueState;
+    if (controller == "GridFightSettlePage" || controller == "GridFightDivisionSettlePage") {
+        return currencyWarsSettlementState;
+    }
+    if (controller == "MusicAlbumMainPage") return musicAlbumState;
+    if (controller == "MazeMiniGameMainPage") return mazeMiniGameState;
     if (page != 0) return page;
     uintptr_t camera = 0;
     if (!readMemory(root + 0x1400, &camera, sizeof(camera)) || !looksLikeHeap(camera)) return -7;
